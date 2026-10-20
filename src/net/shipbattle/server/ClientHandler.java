@@ -17,7 +17,10 @@ class ClientHandler implements Runnable {
                 BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                 PrintWriter out = new PrintWriter(conn.getOutputStream())
                 ) {
-            System.out.printf(in.readLine());
+            String data;
+            while ((data = in.readLine()) != null) {
+                System.out.println(data);
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }

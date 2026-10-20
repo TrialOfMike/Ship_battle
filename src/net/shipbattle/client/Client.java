@@ -1,5 +1,3 @@
-// Это клиент
-
 package net.shipbattle.client;
 
 import java.net.*;
@@ -16,8 +14,8 @@ public class Client {
                 Socket s = new Socket(host, 2500);
                 PrintWriter out = new PrintWriter(s.getOutputStream());
                 BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-                ) {
-
+            ) {
+            out.println("LOL");
         } catch (Exception e) {
             System.err.println("Извините, произошла ошибка.");
             e.printStackTrace();
