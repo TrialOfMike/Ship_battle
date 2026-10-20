@@ -39,7 +39,7 @@ public class PosChecker {
         }
         return ret;
     }
-    private static boolean checkAvailable(String _pos, byte len, String[]) {
+    private static boolean checkAvailable(String _pos, byte len) {
         char[] pos = _pos.toCharArray();
 
         int one = find(alphabet, pos[0]);
