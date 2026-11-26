@@ -1,17 +1,21 @@
 package net.shipbattle.ship;
 
+import java.util.Scanner;
+
 public class PosChecker {
     static final char[] alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".toCharArray();
 
     public static String[] getPoses(String pos, char dir, byte len, byte field) {
-        char[] posArr = pos.toCharArray();
+        System.out.println(pos);
         String[] ret = new String[len];
         ret[0] = pos;
 
-        int one = find(alphabet, posArr[1]);
-        int two = posArr[0];
+        char[] posArr = pos.toCharArray();
 
-        for (byte x = 1; x <= len; x++) {
+        int one = find(alphabet, posArr[0]);
+        int two = posArr[1] - '0';
+
+        for (byte x = 1; x < len; x++) {
             String newPos = null;
             if (dir == 'u') {
                 newPos = alphabet[one - 1] + String.valueOf(two);
@@ -29,34 +33,35 @@ public class PosChecker {
                 new Exception().printStackTrace();
             }
             if (newPos == null)
-                new Exception().printStackTrace();
+                System.exit(1);
+
             if (checkAvailable(newPos, field)) {
                 ret[x] = newPos;
             }
             else {
-                new Exception().printStackTrace();
+                System.exit(2);
             }
         }
+
         return ret;
     }
     private static boolean checkAvailable(String _pos, byte len) {
         char[] pos = _pos.toCharArray();
 
         int one = find(alphabet, pos[0]);
-        int two = pos[1];
+        int two = pos[1] - '0';
 
-        if (one <= len && two <= len)
-            return true;
-        return false;
+        return (one <= len && two <= len && one > 0 && two > 0);
     }
 
     private PosChecker() {}
     private static int find(char[] list, char val) {
         int idx = 0;
-        for (Object elem : list) {
-            if (elem.equals(val))
+        for (char elem : list) {
+            if (elem == val)
                 return idx;
         }
+        System.exit(3);
         return -1;
     }
 }
